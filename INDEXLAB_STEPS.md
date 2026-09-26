@@ -11,6 +11,7 @@
 - [x] Add sample seed data for a base index and tickers.
 - [x] Add one-shot bootstrap script (migrations + seed).
 - [x] Add yfinance ingestion to populate Layer 1 data.
+- [x] Add company fundamentals snapshots (latest + LTM) and refresh script.
 
 Notes:
 - Keep Layer 3/4 calculations separate from raw storage.

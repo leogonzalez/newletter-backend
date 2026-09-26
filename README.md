@@ -102,3 +102,12 @@ YFinance Ingestion (Layer 1)
 Notes:
 - yfinance does not require API keys, but data coverage can be inconsistent.
 - The ingestion script upserts data (safe to re-run).
+
+Company Data Refresh (latest + LTM + 24 months prices)
+1) Refresh all tickers in DB (Docker):
+   - `docker compose run --rm api python scripts/update_company_data.py`
+2) Refresh selected tickers (local):
+   - `python backend/scripts/update_company_data.py --tickers AAPL,MSFT`
+
+Notes:
+- The refresh script pulls quarterly + annual statements, updates the last 24 months of prices, and refreshes latest/LTM snapshots.

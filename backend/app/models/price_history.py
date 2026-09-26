@@ -25,9 +25,6 @@ class PriceHistory(Base):
     ticker_id: Mapped[int] = mapped_column(ForeignKey("tickers.id", ondelete="CASCADE"), index=True)
     date: Mapped[date] = mapped_column(Date, index=True)
 
-    open: Mapped[Decimal | None] = mapped_column(Numeric(20, 6), nullable=True)
-    high: Mapped[Decimal | None] = mapped_column(Numeric(20, 6), nullable=True)
-    low: Mapped[Decimal | None] = mapped_column(Numeric(20, 6), nullable=True)
     close: Mapped[Decimal | None] = mapped_column(Numeric(20, 6), nullable=True)
     adjusted_close: Mapped[Decimal | None] = mapped_column(Numeric(20, 6), nullable=True)
     volume: Mapped[int | None] = mapped_column(BigInteger, nullable=True)

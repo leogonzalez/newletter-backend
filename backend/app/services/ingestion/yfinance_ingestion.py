@@ -199,6 +199,7 @@ async def _upsert_financials(
     update_fields = {
         "revenue": insert_stmt.excluded.revenue,
         "net_income": insert_stmt.excluded.net_income,
+        "ebitda": insert_stmt.excluded.ebitda,
         "total_assets": insert_stmt.excluded.total_assets,
         "total_equity": insert_stmt.excluded.total_equity,
         "total_liabilities": insert_stmt.excluded.total_liabilities,
@@ -231,9 +232,6 @@ async def _upsert_prices(
             {
                 "ticker_id": ticker_id,
                 "date": report_date,
-                "open": _to_decimal(row.get("Open")),
-                "high": _to_decimal(row.get("High")),
-                "low": _to_decimal(row.get("Low")),
                 "close": _to_decimal(row.get("Close")),
                 "adjusted_close": _to_decimal(row.get("Adj Close"))
                 if "Adj Close" in price_df.columns
@@ -247,9 +245,6 @@ async def _upsert_prices(
 
     insert_stmt = insert(PriceHistory).values(rows)
     update_fields = {
-        "open": insert_stmt.excluded.open,
-        "high": insert_stmt.excluded.high,
-        "low": insert_stmt.excluded.low,
         "close": insert_stmt.excluded.close,
         "adjusted_close": insert_stmt.excluded.adjusted_close,
         "volume": insert_stmt.excluded.volume,

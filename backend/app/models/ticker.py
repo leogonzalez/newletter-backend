@@ -11,6 +11,7 @@ from app.db.base import Base
 
 if TYPE_CHECKING:
     from app.models.financial_statement import FinancialStatement
+    from app.models.company_fundamentals_snapshot import CompanyFundamentalsSnapshot
     from app.models.index_constituent import IndexConstituent
     from app.models.price_history import PriceHistory
 
@@ -30,6 +31,10 @@ class Ticker(Base):
         cascade="all, delete-orphan",
     )
     price_history: Mapped[list["PriceHistory"]] = relationship(
+        back_populates="ticker",
+        cascade="all, delete-orphan",
+    )
+    fundamentals_snapshots: Mapped[list["CompanyFundamentalsSnapshot"]] = relationship(
         back_populates="ticker",
         cascade="all, delete-orphan",
     )
